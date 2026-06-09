@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Minimalista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 240px;
+            border-right: 1px solid #eaeaea;
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 48px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #888888;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #111111;
+        }
+
+        .user-profile {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px 56px;
+            max-width: 1200px;
+        }
+
+        header {
+            margin-bottom: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .date {
+            font-size: 14px;
+            color: #888888;
+        }
+
+        /* Grid de Métricas */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 24px;
+            background: #ffffff;
+        }
+
+        .card-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888888;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .card-change {
+            font-size: 12px;
+            color: #111111;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-change.positive::before {
+            content: "↑";
+        }
+
+        /* Seção de Gráficos */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .chart-card {
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            background: #111111;
+            border-radius: 50%;
+        }
+
+        .legend-dot.light {
+            background: #e0e0e0;
+        }
+
+        /* Container dos Gráficos SVG */
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+
+        /* Estilos dos Gráficos de Barra (SVG) */
+        .bar-chart {
+            width: 100%;
+            height: 100%;
+        }
+
+        .bar {
+            fill: #111111;
+            transition: fill 0.2s ease;
+        }
+        
+        .bar-bg {
+            fill: #f5f5f5;
+        }
+
+        /* Tabela / Lista Simples */
+        .recent-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .recent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 13px;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .recent-name {
+            font-weight: 500;
+        }
+
+        .recent-time {
+            color: #888888;
+            font-size: 11px;
+        }
+
+        .recent-amount {
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div>
+            <div class="logo">O N E .</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Visão Geral</a></li>
+                    <li><a href="#">Analítico</a></li>
+                    <li><a href="#">Projetos</a></li>
+                    <li><a href="#">Configurações</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="user-profile">
+            <p>Ana Silva</p>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Visão Geral</h1>
+                <p class="date">Junho 2026</p>
+            </div>
+        </header>
+
+        <section class="metrics-grid">
+            <div class="card">
+                <div class="card-title">Receita Total</div>
+                <div class="card-value">R$ 42.105,00</div>
+                <div class="card-change positive">12.3%</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Conversões</div>
+                <div class="card-value">3.210</div>
+                <div class="card-change positive">8.1%</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Taxa de Rejeição</div>
+                <div class="card-value">24,2%</div>
+                <div class="card-change" style="color: #888888;">-2.4%</div>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">Desempenho Semanal</div>
+                    <div class="chart-legend">
+                        <div class="legend-item"><span class="legend-dot"></span>Atual</div>
+                        <div class="legend-item"><span class="legend-dot light"></span>Anterior</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <svg class="bar-chart" viewBox="0 0 600 200" preserveAspectRatio="none">
+                        <line x1="0" y1="50" x2="600" y2="50" stroke="#f5f5f5" stroke-width="1" />
+                        <line x1="0" y1="100" x2="600" y2="100" stroke="#f5f5f5" stroke-width="1" />
+                        <line x1="0" y1="150" x2="600" y2="150" stroke="#f5f5f5" stroke-width="1" />
+                        
+                        <rect class="bar-bg" x="40" y="80" width="24" height="120" rx="2" />
+                        <rect class="bar-bg" x="130" y="60" width="24" height="140" rx="2" />
+                        <rect class="bar-bg" x="220" y="90" width="24" height="110" rx="2" />
+                        <rect class="bar-bg" x="310" y="40" width="24" height="160" rx="2" />
+                        <rect class="bar-bg" x="400" y="70" width="24" height="130" rx="2" />
+                        <rect class="bar-bg" x="490" y="50" width="24" height="150" rx="2" />
+
+                        <rect class="bar" x="40" y="110" width="24" height="90" rx="2" />
+                        <rect class="bar" x="130" y="40" width="24" height="160" rx="2" />
+                        <rect class="bar" x="220" y="70" width="24" height="130" rx="2" />
+                        <rect class="bar" x="310" y="20" width="24" height="180" rx="2" />
+                        <rect class="bar" x="400" y="50" width="24" height="150" rx="2" />
+                        <rect class="bar" x="490" y="30" width="24" height="170" rx="2" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">Atividade</div>
+                </div>
+                <ul class="recent-list">
+                    <li class="recent-item">
+                        <div class="recent-info">
+                            <span class="recent-name">Assinatura Premium</span>
+                            <span class="recent-time">Há 12 min</span>
+                        </div>
+                        <span class="recent-amount">+ R$ 199</span>
+                    </li>
+                    <li class="recent-item">
+                        <div class="recent-info">
+                            <span class="recent-name">Assinatura Pro</span>
+                            <span class="recent-time">Há 42 min</span>
+                        </div>
+                        <span class="recent-amount">+ R$ 99</span>
+                    </li>
+                    <li class="recent-item">
+                        <div class="recent-info">
+                            <span class="recent-name">Upgrade de Plano</span>
+                            <span class="recent-time">Há 2 horas</span>
+                        </div>
+                        <span class="recent-amount">+ R$ 350</span>
+                    </li>
+                    <li class="recent-item">
+                        <div class="recent-info">
+                            <span class="recent-name">Assinatura Premium</span>
+                            <span class="recent-time">Há 5 horas</span>
+                        </div>
+                        <span class="recent-amount">+ R$ 199</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
